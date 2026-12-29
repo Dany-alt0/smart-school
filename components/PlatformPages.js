@@ -139,8 +139,9 @@ export function HomePage() {
 
 export function SubjectsPage() {
   const [query, setQuery] = useState("");
+  const normalizedQuery = query.trim().toLowerCase();
   const filtered = subjects.filter((subject) =>
-    `${subject.name} ${subject.description} ${subject.topics.map((topic) => topic.title).join(" ")}`.toLowerCase().includes(query.toLowerCase()),
+    `${subject.name} ${subject.description} ${subject.topics.map((topic) => topic.title).join(" ")}`.toLowerCase().includes(normalizedQuery),
   );
   return (
     <main className="mx-auto max-w-7xl px-5 pt-12 sm:px-8">
