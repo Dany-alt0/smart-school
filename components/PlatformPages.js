@@ -294,7 +294,7 @@ export function QuizPage({ initialSubject = "" }) {
         </section>
       ) : subjectId ? (
         <form onSubmit={submitQuiz} className="space-y-4">
-          <p className="text-sm font-semibold text-slate-500">{questions.length} questions · your progress is saved when you submit</p>
+          <p role="status" aria-live="polite" className="text-sm font-semibold text-slate-500">{Object.keys(answers).length} of {questions.length} answered · your progress is saved when you submit</p>
           {questions.map((question, index) => <QuestionCard key={question.id} question={question} index={index} selected={answers[question.id]} onSelect={(id, value) => setAnswers((previous) => ({ ...previous, [id]: value }))} submitted={false} />)}
           <button type="submit" className="w-full rounded-full bg-emerald-800 px-6 py-4 text-sm font-extrabold text-white transition hover:bg-emerald-700">Submit quiz and see my score</button>
         </form>
