@@ -41,6 +41,7 @@ function NavigationLinks() {
             <Link
               key={link.href}
               href={link.href}
+              aria-current={pathname === link.href ? "page" : undefined}
               className={`rounded-full px-3 py-2 text-sm font-semibold transition ${isActive(link.href) ? "bg-emerald-100 text-emerald-900" : "text-slate-600 hover:bg-white hover:text-slate-950"}`}
             >
               {link.label}
@@ -56,6 +57,7 @@ function NavigationLinks() {
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={pathname === link.href ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
                 className={`rounded-xl px-4 py-3 text-sm font-semibold ${isActive(link.href) ? "bg-emerald-50 text-emerald-900" : "text-slate-700 hover:bg-slate-50"}`}
               >
