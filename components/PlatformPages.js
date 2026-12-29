@@ -221,7 +221,7 @@ export function PracticePage({ initialSubject = "" }) {
           <div key={question.id}>
             <QuestionCard question={question} index={index} selected={answers[question.id]} onSelect={(id, value) => setAnswers((previous) => ({ ...previous, [id]: value }))} submitted={Boolean(checked[question.id])} subjectName={question.subjectName} />
             <div className="mt-2 flex justify-end">
-              {!checked[question.id] ? <button type="button" disabled={answers[question.id] === undefined} onClick={() => checkAnswer(question)} className="rounded-full bg-slate-900 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-40">Check answer</button> : <p className={`px-2 py-2 text-sm font-bold ${answers[question.id] === question.answer ? "text-emerald-800" : "text-rose-700"}`}>{answers[question.id] === question.answer ? "That’s right. Nice work!" : `Not quite. The correct answer is ${question.options[question.answer]}.`}</p>}
+              {!checked[question.id] ? <button type="button" disabled={answers[question.id] === undefined} onClick={() => checkAnswer(question)} className="rounded-full bg-slate-900 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-40">Check answer</button> : <p role="status" className={`px-2 py-2 text-sm font-bold ${answers[question.id] === question.answer ? "text-emerald-800" : "text-rose-700"}`}>{answers[question.id] === question.answer ? "That’s right. Nice work!" : `Not quite. The correct answer is ${question.options[question.answer]}.`}</p>}
             </div>
           </div>
         ))}
