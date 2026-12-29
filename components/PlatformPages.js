@@ -214,7 +214,7 @@ export function PracticePage({ initialSubject = "" }) {
         <div><label htmlFor="practice-subject" className="mb-2 block text-xs font-bold text-slate-600">Subject</label><select id="practice-subject" className={fieldClass} value={subjectFilter} onChange={(event) => setSubjectFilter(event.target.value)}><option value="all">All subjects</option>{subjects.map((subject) => <option key={subject.id} value={subject.id}>{subject.name}</option>)}</select></div>
         <div><label htmlFor="practice-difficulty" className="mb-2 block text-xs font-bold text-slate-600">Difficulty</label><select id="practice-difficulty" className={fieldClass} value={difficultyFilter} onChange={(event) => setDifficultyFilter(event.target.value)}><option value="all">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
       </div>
-      <p className="mb-4 text-sm font-semibold text-slate-500">{filtered.length} {filtered.length === 1 ? "question" : "questions"} found</p>
+      <p role="status" aria-live="polite" className="mb-4 text-sm font-semibold text-slate-500">{filtered.length} {filtered.length === 1 ? "question" : "questions"} found</p>
       {notice && <p role="status" className="mb-4 rounded-xl bg-rose-50 p-4 text-sm font-semibold text-rose-800">{notice}</p>}
       <div className="space-y-4">
         {filtered.map((question, index) => (
