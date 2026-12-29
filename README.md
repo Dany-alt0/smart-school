@@ -21,6 +21,16 @@ A responsive learning and national examination revision platform built with Reac
 - Tailwind CSS
 - Browser `localStorage`
 
+## Application routes
+
+- `/` — learning platform home page.
+- `/subjects` — browse the subject library.
+- `/subjects/[id]` — view a subject and its learning materials.
+- `/practice` — search and answer practice questions.
+- `/quiz` — take a quiz and review the result.
+- `/dashboard` — review saved quiz history and progress.
+- `/login` and `/register` — manage a browser-local demo account.
+
 ## Run locally
 
 Use Node.js and npm, then run:
