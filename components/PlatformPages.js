@@ -191,12 +191,15 @@ export function PracticePage({ initialSubject = "" }) {
   const [subjectFilter, setSubjectFilter] = useState(initialSubject || "all");
   const [difficultyFilter, setDifficultyFilter] = useState("all");
   const [notice, setNotice] = useState("");
-  const filtered = useMemo(() => allQuestions.filter((question) => {
-    const matchesText = `${question.question} ${question.options.join(" ")} ${question.topic} ${question.subjectName}`.toLowerCase().includes(query.toLowerCase());
-    const matchesSubject = subjectFilter === "all" || question.subjectId === subjectFilter;
-    const matchesDifficulty = difficultyFilter === "all" || question.difficulty === difficultyFilter;
-    return matchesText && matchesSubject && matchesDifficulty;
-  }), [query, subjectFilter, difficultyFilter]);
+  const filtered = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    return allQuestions.filter((question) => {
+      const matchesText = `${question.question} ${question.options.join(" ")} ${question.topic} ${question.subjectName}`.toLowerCase().includes(normalizedQuery);
+      const matchesSubject = subjectFilter === "all" || question.subjectId === subjectFilter;
+      const matchesDifficulty = difficultyFilter === "all" || question.difficulty === difficultyFilter;
+      return matchesText && matchesSubject && matchesDifficulty;
+    });
+  }, [query, subjectFilter, difficultyFilter]);
   const [answers, setAnswers] = useState({});
   const [checked, setChecked] = useState({});
   function checkAnswer(question) {
