@@ -284,7 +284,7 @@ export function QuizPage({ initialSubject = "" }) {
       {storageError && <p role="alert" className="mb-5 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{storageError}</p>}
       {result ? (
         <section className="space-y-5">
-          <div className="rounded-3xl bg-[#173b2c] p-7 text-white sm:p-9">
+          <div role="status" aria-live="polite" className="rounded-3xl bg-[#173b2c] p-7 text-white sm:p-9">
             <Eyebrow>Quiz complete</Eyebrow>
             <h2 className="text-3xl font-black">{result.percentage}% <span className="text-lg font-semibold text-emerald-100">· {result.score} out of {result.total} correct</span></h2>
             <p className="mt-2 text-emerald-50/80">{result.percentage >= 80 ? "Excellent work. Keep building on that understanding." : result.percentage >= 50 ? "Good effort. Review the answers below and have another go." : "Every attempt is progress. Take a look at the answer key and try again."}</p>
